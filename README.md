@@ -1,126 +1,66 @@
-# **Bajaj Finserv Health Dev Challenge - Qualifier 1** 🚀  
+# BFHL: letters here, numbers there
 
-### **Author**: **AKASH LAKHWAN - 22BET10018**  
+Send a mixed list and get it back sorted: numbers, letters, and the highest letter. The page shows it happening, with every item as a paper tile that hops into its own tray.
 
-This repository contains a **full-stack** solution for the **Bajaj Finserv Health Dev Challenge (Qualifier 1)**, including both **backend (Node.js & Express)** and **frontend (React with Vite)**. The project is **fully deployable on Render.com**.  
+**Page:** https://bajajfinservprojecthealthdevchellange.netlify.app
+**API:** https://bajajfinservprojectt.onrender.com/bfhl
 
----
+![Letter and number tiles sorted into trays](frontend/public/og.jpg)
 
-## **📂 Clone the Repository**
-```sh
-git clone https://github.com/SUPREME-AKASH-DEVELOPER/BajajFinservProjectt.git
-cd BajajFinservProjectt
+Built for the Bajaj Finserv Health developer challenge, qualifier 1.
+
+## The API
+
+`GET /bfhl` returns `{ "operation_code": 1 }`.
+
+`POST /bfhl` sorts a list:
+
+```bash
+curl -X POST https://bajajfinservprojectt.onrender.com/bfhl \
+  -H "content-type: application/json" \
+  -d '{ "data": ["M", "1", "334", "4", "B", "z"] }'
 ```
 
----
+```json
+{
+  "is_success": true,
+  "user_id": "22BET10018",
+  "email": "akashlakhwan2329@gmail.com",
+  "roll_number": "22BET10018",
+  "numbers": ["1", "334", "4"],
+  "alphabets": ["M", "B", "z"],
+  "highest_alphabet": ["z"]
+}
+```
 
-## **🚀 Installation & Setup**
+- Numbers can arrive as `4` or `"4"`. They come back the way they were sent, in the same order.
+- Only single letters from A to Z count as letters. Case is ignored when finding the highest.
+- Anything else, such as `"ab"` or `"$"`, is left out.
+- A bad request gets a `400` with a reason, and more than 100 KB gets a `413`.
 
-### **Backend Setup**
-```sh
+The free server goes to sleep when nobody uses it. If it doesn't answer within two and a half seconds, the page sorts the list itself with the same rules and says so.
+
+## Run it
+
+The API has no dependencies, only Node 18 or newer.
+
+```bash
 cd backend
-npm install
-```
-
-### **Frontend Setup**
-```sh
-cd frontend
-npm install
-```
-
----
-
-## **🛠 Start the Development Servers**
-### **Run Backend**
-```sh
-cd backend
-npm run dev
-```
-
-### **Run Frontend**
-```sh
-cd frontend
-npm run dev
-```
-
----
-
-## **🧪 Testing**
-This project includes **comprehensive testing** to ensure reliability.  
-
-### **Run Backend Tests**
-```sh
-cd backend
+npm start        # http://localhost:3001/bfhl
 npm test
 ```
 
-### **Run Frontend Tests**
-```sh
+The page is plain HTML, CSS and JavaScript.
+
+```bash
 cd frontend
+npm run dev
 npm test
+npm run build    # copies public/ to build/ for hosting
 ```
 
----
-
-## **📦 Project Structure**
-```
-BajajFinservProjectt/
-├── backend/             # Backend API server (Node.js & Express)
-│   ├── src/             # API logic & controllers
-│   ├── tests/           # Unit & integration tests
-│   ├── package.json
-│   ├── Procfile         # Required for Render.com deployment
-│   ├── render.yaml      # Optional auto-deploy configuration
-│   └── index.js
-│
-├── frontend/            # React frontend application (Vite)
-│   ├── src/             # React components & pages
-│   ├── public/          # Static assets
-│   ├── package.json
-│   ├── vite.config.js   # Optimized build settings
-│   └── index.html
-│
-└── README.md            # Project Documentation
-```
+One of the tests runs the API's rules and the page's rules on the same list, so the two can't drift apart.
 
 ---
 
-## **🤝 Challenge Requirements**
-### **✅ Backend Requirements**
-- ✅ **POST /bfhl** endpoint implementation  
-- ✅ **GET /bfhl** endpoint implementation  
-- ✅ **Proper error handling & validation**  
-- ✅ **Secure deployment on Render**  
-
-### **✅ Frontend Requirements**
-- ✅ **JSON input validation**  
-- ✅ **Multi-select dropdown implementation**  
-- ✅ **Dynamic response rendering**  
-- ✅ **Website title set to roll number**  
-- ✅ **Responsive & clean UI**  
-
----
-
-## **🌍 Deployment**
-### **Backend API (Node.js & Express)**
-- Hosted on: **[Render.com](https://bajajfinservprojectt.onrender.com)**  
-
-### **Frontend (React & Vite)**
-- Hosted on: **[Netify.app](https://bajajfinservprojecthealthdevchellange.netlify.app/)**
-
----
-
-## **📄 License**
-This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for details.  
-
----
-
-## **🙏 Acknowledgments**
-- **Bajaj Finserv Health** for the opportunity  
-- **Chandigarh University** for the support  
-- **All open-source libraries** used in this project  
-
----
-
-🚀 **Built with ❤️ by AKASH LAKHWAN (22BET10018)**  
-Let me know if you need any modifications! 😊🔥
+Made by [Akash Lakhwan](https://akash-portfolio-ashy.vercel.app/), 22BET10018

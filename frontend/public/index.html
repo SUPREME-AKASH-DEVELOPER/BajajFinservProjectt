@@ -1,43 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+<head>
+  <!--head--><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22BET10018 | Letters here, numbers there</title>
+  <meta name="description" content="Paste a mixed list and watch the letters, the numbers and the highest letter go to their own trays. Built for the Bajaj Finserv Health developer challenge.">
+  <link rel="canonical" href="https://bajajfinservprojecthealthdevchellange.netlify.app/">
+  <meta name="theme-color" content="#1e1c22">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="22BET10018 | Letters here, numbers there">
+  <meta property="og:description" content="Paste a mixed list and watch the letters, the numbers and the highest letter go to their own trays. Built for the Bajaj Finserv Health developer challenge.">
+  <meta property="og:url" content="https://bajajfinservprojecthealthdevchellange.netlify.app/">
+  <meta property="og:image" content="https://bajajfinservprojecthealthdevchellange.netlify.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="paper/alfa-slab-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="paper/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paper/paper.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","name":"BFHL sorter","url":"https://bajajfinservprojecthealthdevchellange.netlify.app/","description":"Paste a mixed list and watch the letters, the numbers and the highest letter go to their own trays. Built for the Bajaj Finserv Health developer challenge.","author":{"@type":"Person","name":"Akash Lakhwan","url":"https://akash-portfolio-ashy.vercel.app/"}}</script><!--/head-->
+  <script type="module" src="script.js"></script>
+</head>
+<body class="paper p-table">
+  <main>
+    <form id="form" novalidate>
+      <h1>Letters here, numbers there</h1>
+      <label for="in">Your list</label>
+      <textarea id="in" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">{ "data": ["M", "1", "334", "4", "B", "z", "a", "7", "$"] }</textarea>
+      <p id="error" role="alert"></p>
+      <div class="row"><button class="btn">Sort them</button><button class="link" type="button" id="mix">Give me a mix</button></div>
+      <p class="tip">Paste JSON, or just type things like <kbd>A 7 k 42</kbd>.</p>
+    </form>
+    <section class="bench" aria-label="Sorting bench">
+      <ul class="pile" id="pile" aria-label="Waiting to be sorted"></ul>
+      <div class="show" role="group" aria-labelledby="sh"><span id="sh">Show</span><button class="chip" data-show="numbers" aria-pressed="true">Numbers</button><button class="chip" data-show="alphabets" aria-pressed="true">Letters</button><button class="chip" data-show="highest" aria-pressed="true">Highest letter</button></div>
+      <div class="trays">
+        <section class="tray paper p-purple on-dark" data-tray="numbers"><h2>Numbers</h2><ul id="numbers"></ul></section>
+        <section class="tray paper p-rose on-dark" data-tray="alphabets"><h2>Letters</h2><ul id="alphabets"></ul></section>
+        <section class="tray top paper p-beige on-paper" data-tray="highest"><h2>Highest letter</h2><ul id="highest"></ul></section>
+      </div>
+      <p id="said" role="status"></p>
+      <details id="raw" hidden><summary>The answer as JSON</summary><pre class="paper p-beige on-paper"><code id="json"></code></pre></details>
+    </section>
+  </main>
+  <footer><p>Built for the Bajaj Finserv Health developer challenge. Made by <a href="https://akash-portfolio-ashy.vercel.app/">Akash Lakhwan</a>, 22BET10018. Code on <a href="https://github.com/SUPREME-AKASH-DEVELOPER/BajajFinservProjectt">GitHub</a>.</p></footer>
+</body>
 </html>

@@ -1,59 +1,35 @@
-// backend/app.js
-const express = require('express');
-const bodyParser = require('body-parser');
-const cors = require('cors');
+const http = require("node:http");
+const { sort } = require("./sort");
 
-const app = express();
+const WHO = { user_id: "22BET10018", email: "akashlakhwan2329@gmail.com", roll_number: "22BET10018" };
+const MOST = 100 * 1024;
 
-// Use dynamic port for Render deployment
-const port = process.env.PORT || 3001;
+/** GET /bfhl says it's awake. POST /bfhl sorts { "data": [...] }. */
+const server = http.createServer((req, res) => {
+  const send = (code, body) => {
+    res.writeHead(code, { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type", "x-content-type-options": "nosniff" });
+    res.end(body === undefined ? undefined : JSON.stringify(body));
+  };
+  const no = (code, error) => send(code, { is_success: false, error });
 
-// Middleware
-app.use(cors());
-app.use(bodyParser.json());
+  const path = new URL(req.url, "http://localhost").pathname.replace(/\/+$/, "") || "/";
+  if (req.method === "OPTIONS") return send(204);
+  if (path === "/") return send(200, { try: "POST /bfhl with { \"data\": [\"A\", \"1\", \"z\"] }" });
+  if (path !== "/bfhl") return no(404, "There is nothing here. Try /bfhl.");
+  if (req.method === "GET" || req.method === "HEAD") return send(200, { operation_code: 1 });
+  if (req.method !== "POST") return no(405, "Use GET or POST.");
 
-// Helper function to process data
-const processData = (data) => {
-    const numbers = data.filter(item => typeof item === 'number');
-    const alphabets = data.filter(item => /^[a-zA-Z]$/.test(item));
-    
-    // Get the highest alphabet (case-insensitive comparison)
-    const highestAlphabet = alphabets.length > 0 
-        ? [alphabets.sort((a, b) => b.localeCompare(a, undefined, { sensitivity: 'base' }))[0]]
-        : [];
-
-    return { numbers, alphabets, highestAlphabet };
-};
-
-// GET Route (Health Check)
-app.get('/bfhl', (req, res) => {
-    res.json({ operation_code: 1 });
+  let size = 0, over = false;
+  const parts = [];
+  req.on("data", (d) => { size += d.length; if (size > MOST) over = true; else parts.push(d); });
+  req.on("end", () => {
+    if (over) return no(413, "That's too much at once. Send less than 100 KB.");
+    let body;
+    try { body = JSON.parse(Buffer.concat(parts).toString("utf8")); } catch { return no(400, "The body isn't valid JSON."); }
+    if (!Array.isArray(body?.data) || !body.data.length) return no(400, "Invalid input. 'data' should be a non-empty array.");
+    send(200, { is_success: true, ...WHO, ...sort(body.data) });
+  });
 });
 
-// POST Route (Main Logic)
-app.post('/bfhl', (req, res) => {
-    const { data } = req.body;
-
-    // Validate input
-    if (!Array.isArray(data) || data.length === 0) {
-        return res.status(400).json({ error: "Invalid input. 'data' should be a non-empty array." });
-    }
-
-    // Process data
-    const { numbers, alphabets, highestAlphabet } = processData(data);
-
-    res.json({
-        is_success: true,
-        user_id: "22BET10018",
-        email: "akashlakhwan2329@gmail.com",
-        roll_number: "22BET10018",
-        numbers,
-        alphabets,
-        highest_alphabet: highestAlphabet
-    });
-});
-
-// Start Server
-app.listen(port, () => {
-    console.log(`✅ Backend running on: https://bajajfinservprojectt.onrender.com`);
-});
+if (require.main === module) { const port = process.env.PORT || 3001; server.listen(port, () => console.log(`Listening on port ${port}`)); }
+module.exports = server;
