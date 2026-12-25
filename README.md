@@ -2,7 +2,7 @@
 
 Send a mixed list and get it back sorted: numbers, letters, and the highest letter. The page shows it happening, with every item as a paper tile that hops into its own tray.
 
-**Page:** https://bajajfinservprojecthealthdevchellange.netlify.app
+**Try it:** https://supreme-akash-developer.github.io/BajajFinservProject-frontend/ (the one-page version, using the same API)
 **API:** https://bajajfinservprojectt.onrender.com/bfhl
 
 ![Letter and number tiles sorted into trays](frontend/public/og.jpg)
